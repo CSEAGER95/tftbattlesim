@@ -47,9 +47,9 @@ fn main() {
     battlesim::battleSim(selections);
 }
 
-fn compare(mut a: Vec<Unit>) -> Vec<Unit>
+fn compare(a: Vec<Unit>) -> Vec<Unit>
 {
-    a.sort_by_key(|x| x.Health);
+    //a.sort_by_key(|x| x.Health);
     a
 }
 

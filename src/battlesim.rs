@@ -21,7 +21,7 @@ pub fn battleSim(mut selections: Vec<Unit>){
         println!("{}", selections[0].Health);
         for a in &selections
         {
-            if a.Health <= 0
+            if a.Health <= 0.0
                 {
                     println!("{} has died", a.Name);
                     alive = false;
@@ -31,4 +31,16 @@ pub fn battleSim(mut selections: Vec<Unit>){
         }
         if alive == false{break;}
     }
+}
+
+fn itemchecker() {
+    
+}
+
+fn statuschecker() {
+    
+}
+
+fn maincombat() {
+    
 }
