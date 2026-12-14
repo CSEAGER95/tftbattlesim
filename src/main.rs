@@ -1,43 +1,20 @@
+#![feature(default_field_values)]
+
 mod units;
 mod battlesim;
+mod items;
 
 use crate::units::*;
+use crate::items::*;
+
 use std::io;
-//comment
+
 fn main() {
     let unitpool: Vec<Unit> = units::unitpool();
-    let mut meleeunits = Vec::new();
-    let mut rangedunits = Vec::new();
-
-    for a in &unitpool {
-        if a.Range == 1
-        {
-            meleeunits.push(a);
-            println!("is melee");
-        }
-        else
-        {
-            rangedunits.push(a);
-            println!("is ranged");
-        }
-
-
 
         println!("{}", a.Name);
-        println!("{}", a.Class);
-        println!("{}", a.Health.to_string());
-        println!("{}", a.Atk.to_string());
-        println!("{}", a.Arm.to_string());
-        println!("{}", a.Atk_Spd.to_string());
-        println!("{}", a.Crit_Dmg.to_string());
-        println!("{}", a.Crit_Dmg.to_string());
-        println!("{}", a.Mana.to_string());
-        println!("{}", a.AP.to_string());
-        println!("{}", a.MR.to_string());
-        println!("{}", a.Crit_Chance.to_string());
-        println!("{}", a.Range.to_string());
         println!("\n");
-    }
+    
     
     let selections = champtionselection(unitpool);
     println!("Selected fighters:");
@@ -104,6 +81,45 @@ fn champtionselection(unitpool: Vec<Unit>) -> Vec<Unit>
     let mut retVec: Vec<Unit> = Vec::new();
     retVec.push(orderedvec[(fighter1-1) as usize].clone());
     retVec.push(orderedvec[(fighter2-1) as usize].clone());
+    retVec
+}
+
+fn item_selection() -> Vec<Item> 
+{
+    let mut retVec: Vec<Item> = Vec::new();
+    let itempool: Vec<Item> = items::itempool();
+    let mut b = 1;
+    for Item in &itempool {
+        println!("{} {}) ",b, Item.Name);
+        b+= 1;
+    }
+    
+    println!("select items, press 0 to finish");
+    loop {
+        let mut choice = String::new();
+
+        io::stdin()
+            .read_line(&mut choice)
+            .expect("Failed to read line");
+
+        let choice: u8 = match choice.trim().parse() {
+            Ok(num) => num,
+            Err(_) => continue,
+        };
+        if choice != 0 && choice < b && choice > 0
+        {
+            println!("you selected {}", itempool[(choice-1) as usize].Name);
+            retVec.push(itempool[(choice-1) as usize].clone());
+        }
+        else if choice == 0
+        {
+            break;
+        }
+        else 
+        {
+            println!("invalid choice");
+        }
+    } 
     retVec
 }
 
